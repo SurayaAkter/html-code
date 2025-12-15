@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+        <meta charset="utf-8"/>
+        <meta name="csrf-token" content="6f94a623f88f9ca82d4b861e2a9c1e2d" />
+        <title>Online Portal | North South University</title>
+        <meta name="description" content="NSU Student Information Management System"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+        <meta name="csrf-token" content="6f94a623f88f9ca82d4b861e2a9c1e2d" />
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/css/bootstrap.min.css"/>
+<!--        <link rel="stylesheet" href="--><!--assets/font-awesome/4.5.0/css/font-awesome.min.css"/>-->
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/font-awesome-4.7.0/css/font-awesome.min.css"/>
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/css/chosen.min.css"/>
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/css/jquery.dataTables.min.css"/>
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/css/main.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css"/>
+        <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css"/>
+        
+        <script src="https://rds3.northsouth.edu/assets/js/jquery-2.1.4.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/chosen.jquery.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/extra.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/jquery.dataTables.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/bootstrap.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/main-elements.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/main.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+        <script type="text/javascript" src="https://rds3.northsouth.edu/assets/bpm/common.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/ckeditor4/ckeditor.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+        <script src=""></script>
+        <script src=""></script>
+                <!--[if lte IE 9]>
+        <link rel="stylesheet" href="https://rds3.northsouth.edu/assets/css/ie.min.css"/>
+        <![endif]-->
+        <!-- HTML5shiv and Respond.js for IE8 to support HTML5 elements and media queries -->
+        <!--[if lte IE 8]>
+        <script src="https://rds3.northsouth.edu/assets/js/html5shiv.min.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/respond.min.js"></script>
+        <![endif]-->
+        <script type="text/javascript">
+            jQuery(function ($) {
+                $('li a:contains("Application Status")').css({"background-color":"#51a151","color":"white"});
+                // $('li a:contains("RFID Card & Ribbon")').css({"background-color":"#0d10ef","color":"white"});
+                // $('li a:contains("Semester Drop")').css({"background-color":"#fa0505","color":"white"});
+                //$('li a:contains("E-recruitment")').css({"background-color":"#FA5305FF","color":"white"});
+                //$('li a:contains("Hardware Requisition")').css({"background-color":"#1EFA05FF","color":"white"});
+                $('li a:contains("Request History")').css({"background-color":"#07ADF1FF","color":"white"});
+                // $('li a:contains("Policies")').css({"background-color":"#C607F1FF","color":"white"});
+                // $('li a:contains("RFID Attendance policy")').css({"background-color":"#D978EFFF","color":"white"});
+                $('li a:contains("Reports")').css({"background-color":"#0978F6FF","color":"white"});
+                $('li a:contains("Attendance Snapshot Report")').css({"background-color":"#68AAF5FF","color":"white"});
+                $('li a:contains("Pending")').css({"background-color":"#EF7716FF","color":"white"});
+                $('li a:contains("Ready")').css({"background-color":"#5EEF16FF","color":"white"});
+                $('li a:contains("Delivered")').css({"background-color":"#16B5EFFF","color":"white"});
+                // $('li a:contains("Resource Center Payment")').css({"background-color":"#c607f1","color":"white"});
+                // $('li a:contains("Class Cancellation")').css({"background-color":"#ff5349","color":"white"});
+                // $('li a:contains("Cancellation Status")').css({"background-color":"#f58e88","color":"white"});
+                // $('li a:contains("Grade Submission")').css({"background-color":"#0847e5","color":"white"});
+                // $('li a:contains("Grade Submission Status")').css({"background-color":"#08b1e5","color":"white"});
+                // $('li a:contains("Change Grade By Chair")').css({"background-color":"#de0909","color":"white"});
+                $('.chosen-select').chosen();
+                $('#studentInfoList').DataTable({
+                    "ordering": false,
+                    "language": {
+                        "infoEmpty": "No records available",
+                        "emptyTable": "Invalid student or authorization issue"
+                    },
+                    "lengthMenu": [[200, 100, 50, 10, -1], [200, 100, 50, 10, "All"]]
+                });
+                $('#menteeList').DataTable({
+                    "ordering": false,
+                    "language": {
+                        "infoEmpty": "No records available",
+                        "emptyTable": "No Mentees Found"
+                    },
+                    "lengthMenu": [[200, 100, 50, 10, -1], [200, 100, 50, 10, "All"]]
+                });
+                $('#facultyData').DataTable({
+                    "ordering": false,
+                    "language": {
+                        "infoEmpty": "No records available",
+                        "emptyTable": "No Faculty Data Found"
+                    },
+                    "lengthMenu": [[200, 100, 50, 10, -1], [200, 100, 50, 10, "All"]]
+                });
+                $('#facultyDataDetail').DataTable({
+                    "ordering": true,
+                    "language": {
+                        "infoEmpty": "No records available",
+                        "emptyTable": "No Faculty Data Found"
+                    },
+                    "lengthMenu": [[200, 100, 50, 10, -1], [200, 100, 50, 10, "All"]]
+                });
+                $('#sidebar2').insertBefore('.page-content');
+                $('#navbar').addClass('h-navbar');
+                $('.footer').insertAfter('.page-content');
+                $('.page-content').addClass('main-content');
+                $('.menu-toggler[data-target="#sidebar2"]').insertBefore('.navbar-brand');
+                $('[data-rel=tooltip]').tooltip();
+                $('[data-rel=popover]').popover({html: true});
+            });
+            function showLoading() {
+                showTime();
+                jQuery(".advmsg-overlay").css('display', 'block');
+                return false;
+            }
+            ;
+            function showTime() {
+                var counter = 100;
+                var interval = setInterval(function () {
+                    counter--;
+                    span = document.getElementById("waiting");
+                    span.innerHTML = counter;
+                    console.log(counter);
+                    // Display 'counter' wherever you want to display it.
+                    if (counter == 0) {
+                        counter = 100;
+                    }
+                }, 1000);
+            }
+        </script>
+
+        <!-- Select2 search dropdown CDN Link-->
+
+        <script src="https://rds3.northsouth.edu/assets/js/select2.min.js"></script>
+
+        <link href="https://rds3.northsouth.edu/assets/css/select2.min.css" rel="stylesheet" />
+
+        <!-- END -->
+
+        <!-- jquery DatePicker -->
+
+        <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+        <!--<link rel="stylesheet" href="https://rds3.northsouth.edu/resources/demos/style.css">-->
+
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+        <script src="https://rds3.northsouth.edu/assets/js/sweetalert2.all.min.js"></script>
+        <!-- END -->
+
+        <style type="text/css">
+            .navbar-toggle {
+                display: block !important;
+            }
+
+            .animate-charcter{
+               /*text-transform: uppercase;
+              background-image: linear-gradient(
+                -225deg,
+                #231557 0%,
+                #44107a 29%,
+                #ff1361 67%,
+                #fff800 100%
+              );
+              background-size: auto auto;
+              background-clip: border-box;
+              background-size: 200% auto;
+              color: #fff;
+              background-clip: text;
+              text-fill-color: transparent;
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              animation: textclip 2s linear infinite;
+              display: inline-block;
+                  font-size: 19px;*/
+            }
+
+            @keyframes textclip {
+              to {
+                background-position: 200% center;
+              }
+            }
+        </style>
+    </head>
+    <body class="no-skin ">
+        <div class="advmsg-overlay">
+            <div id="waiting"></div>
+            <img src="https://rds3.northsouth.edu//images/ajaxloading6.gif" width="100" style="margin-top:10px">
+        </div>
+        <div id="navbar" class="navbar navbar-default navbar-collapse student-header">
+            <div class="navbar-container  container" id="navbar-container">
+                <div class="navbar-header pull-left">
+                    <a href="#" class="navbar-brand">
+                        <img src="https://rds3.northsouth.edu/assets/images/logo-wide.png" style="max-width:340px">
+                    </a>
+                                            <button class="pull-right navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#sidebar" onclick="showhidesidebar();">
+                            <span class="sr-only">Toggle sidebar</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                                    </div>
+                                    <div class="navbar-buttons navbar-header pull-right  collapse navbar-collapse" role="navigation">
+                        <ul class="nav ace-nav">
+                            <li class="light-blue dropdown-modal user-min">
+                                                                <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                                    <img class="nav-user-photo" src="https://rds3.northsouth.edu/assets/images/avatars/profile-pic-female.jpg" alt="Photo"/>
+                                    <span class="user-info"><small>Welcome,</small> 2021429642</span>
+                                    <i class="fa fa-caret-down"></i>
+                                </a>
+                                <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-yellow dropdown-caret dropdown-close">
+                                    <li>
+                                        <a href="https://rds3.northsouth.edu/common/logout"><i class="ace-icon fa fa-power-off"></i>Logout</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="main-container ace-save-state " id="main-container">
+                <div id="sidebar" class="sidebar h-sidebar navbar-collapse collapse ace-save-state">
+        <ul class="nav nav-list">
+            <li class="hover blank" style="width:189px">&nbsp;</li>
+            <li class="hover active open">
+                <a href="https://rds3.northsouth.edu/students/landing">
+                    <i class="menu-icon fa fa-home"></i>
+                    <span class="menu-text">Home</span>
+                </a>
+
+                <b class="arrow"></b>
+            </li>
+                            <li class="hover  ">
+                    <a href="#" class="dropdown-toggle">
+                        <i class="menu-icon fa fa-user"></i>
+                        <span class="menu-text"> Profile </span>
+
+                        <b class="arrow fa fa-angle-down"></b>
+                    </a>
+
+                    <b class="arrow"></b>
+
+                    <ul class="submenu">
+                        <li class="hover">
+                                                        <a href="https://rds3.northsouth.edu/students/profile?token=2ivb9z3xP%2FaRVF7gjZnYoA%3D%3D">
+                                <i class="menu-icon fa fa-caret-right"></i> Student Information
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/common/change_password">
+                                <i class="menu-icon fa fa-caret-right"></i> Change Password
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li>
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/students/major">
+                                <i class="menu-icon fa fa-caret-right"></i> Major Declaration
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li>
+                        <!--                                            <li class="hover">
+                                                <a href="https://rds3.northsouth.edu/students/applyemail">
+                                                    <i class="menu-icon fa fa-caret-right"></i> Apply For Email
+                                                </a>
+
+                                                <b class="arrow"></b>
+                                            </li>-->
+                    </ul>
+                </li>
+
+                <li class="hover  ">
+                    <a style="background-color: #6bd471;" href="#" class="dropdown-toggle">
+                        <i class="menu-icon fa fa-pencil-square-o"></i>
+                        <span class="menu-text"> Advising</span>
+
+                        <b class="arrow fa fa-angle-down"></b>
+                    </a>
+
+                    <b class="arrow"></b>
+
+                    <ul class="submenu">
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/students/advising" onclick="showLoading();">
+                                <i class="menu-icon fa fa-caret-right"></i> Advising Window
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li>
+                        
+                           <li class="hover">
+                            <a href="https://rds3.northsouth.edu/students/preadvising/preAdvisingSlip">
+                                <i class="menu-icon fa fa-caret-right"></i>Pre Advised Courses
+                            </a>
+                            <b class="arrow"></b>
+                           </li>
+
+                    </ul>
+                </li>
+
+                
+                
+                
+                <li class="hover">
+                    <a href="#" class="dropdown-toggle">
+                        <i class="menu-icon fa fa-book"></i>
+                        <span class="menu-text">Services</span>
+                        <b class="arrow fa fa-angle-down"></b>
+                    </a>
+                    <b class="arrow"></b>
+                    <ul class="submenu">
+                        
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/payments/payment/studentsDocumentsDashboard">
+                                <i class="menu-icon fa fa-caret-right"></i> Academic Documents
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li>
+
+                        <!-- <li class="hover" onclick="convocationGown();">
+                            <a href="javascript:void(0);">
+                                <i class="menu-icon fa fa-caret-right"></i> Convocation Gown and Gift
+                            </a>
+
+                            <b class="arrow"></b>
+                        </li> -->
+
+                        
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/common/service/carParkingRequestDashboard">
+                                <i class="menu-icon fa fa-caret-right"></i> Car Parking
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+                                                <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/CourseExclusion">
+                                <i class="menu-icon fa fa-caret-right"></i> Course Exclusion
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+                                                <!--<li class="hover">
+                            <a href="">
+                                <i class="menu-icon fa fa-caret-right"></i>Counseling Request
+                            </a>
+                            <b class="arrow"></b>
+                        </li>-->
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/unlockId">
+                                <i class="menu-icon fa fa-caret-right"></i>ID Unlock
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/student_leave">
+                                <i class="menu-icon fa fa-caret-right"></i>Leave Request
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/payments/payment/resourceCenterDashboard">
+                                <i class="menu-icon fa fa-caret-right"></i> Resource Center Payment
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/payments/payment/rfidCardRibbonDashboard">
+                                <i class="menu-icon fa fa-caret-right"></i> RFID Card & Ribbon
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/semesterDrop">
+                                <i class="menu-icon fa fa-caret-right"></i> Semester Drop
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/studentGeneralRequest">
+                                <i class="menu-icon fa fa-caret-right"></i>Waiver Course Issue
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        <li class="hover">
+                            <a href="https://rds3.northsouth.edu/bpm/applied_applications">
+                                <i class="menu-icon fa fa-caret-right"></i>Application Status
+                            </a>
+                            <b class="arrow"></b>
+                        </li>
+
+                        
+                    </ul>
+                </li>
+                                    
+            <li class="hover">
+                <a href="#" class="dropdown-toggle">
+                    <i class="menu-icon fa fa-file"></i>
+                    <span class="menu-text"> User Guides </span>
+
+                    <b class="arrow fa fa-angle-down"></b>
+                </a>
+
+                <b class="arrow"></b>
+
+                <ul class="submenu">
+
+                    <li class="hover">
+                        <a target="_blank" href="http://www.northsouth.edu/newassets/images/IT/PasswordRecoveryProcess.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Recovery RDS Password
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/How_to_access_rds.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Access Portal (RDS)
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/Guidelines_to_join_online_class.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Join Online Class
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/How_to_email_Email_Password_Change.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Email Password Reset
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/NSU_Email_through_Mobile.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> SMS History
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/sms_history.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Login to Classroom Using Mobile
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/StudentAdvisinEndtoEnd.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Email Through Mobile
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/Add_NID_Birth_Certificate.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Add NID & Birth Certificate
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                    <li class="hover">
+                        <a target="_blank" href="https://rds3.northsouth.edu/assets/manuals/StudentAdvisinEndtoEnd.pdf">
+                            <i class="menu-icon fa fa-caret-right"></i> Advising
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                </ul>
+            </li>
+                        <li class="hover">
+                <a href="https://rds3.northsouth.edu/common/logout">
+                    <i class="menu-icon fa fa-power-off"></i>
+                    <span class="menu-text">Logout</span>
+
+                    <b class="arrow fa fa-angle-down"></b>
+                </a>
+
+                <b class="arrow"></b>
+            </li>
+        </ul>
+        <!-- /.nav-list -->
+    </div>
+
+
+<style>
+    .swal-wide{
+        zoom: 1.5;
+    }
+</style>
+<script>
+    function convocationGown(){
+        var paymentFor = 'ConvocationGown';
+        var no_of_copies = 1;
+        $.ajax({
+            type: 'POST',
+            url: 'https://rds3.northsouth.edu/payments/payment/checkRequest',
+            data: {
+              request_type : paymentFor,
+              no_of_copies : no_of_copies,
+              csrf_token: $('meta[name="csrf-token"]').attr('content')
+            },
+            dataType: 'json',
+        })
+        .done(function (data) {
+            console.log(data);
+            if(data.status == 'success'){
+                // $("#process_form").submit();
+                // var formData = new FormData();
+                // formData.append('paymentFor', 'ConvocationGown');
+                // formData.append('no_of_copies', '1');
+                // formData.append('csrf_token', $('meta[name="csrf-token"]').attr('content'));
+                // $.ajax({
+                //   url: 'https://rds3.northsouth.edu/payments/payment/paymentMethodSelection',
+                //   data: formData,
+                //   processData: false,
+                //   contentType: false,
+                //   type: 'POST'
+                // });
+
+
+                var url = 'https://rds3.northsouth.edu/payments/payment/paymentMethodSelection';
+                var form = $('<form action="' + url + '" method="post">' +
+                  '<input type="text" name="paymentFor" value="ConvocationGown"/><input type="text" name="no_of_copies" value="1"/>' +
+                  '<input type="hidden" name="csrf_token" value="6f94a623f88f9ca82d4b861e2a9c1e2d" />'+
+                  '</form>');
+                $('body').append(form);
+                form.submit();
+            }
+            else{
+                Swal.fire({
+                    html: data.message,
+                    icon: 'warning',
+                    customClass: 'swal-wide'
+                });
+            }
+        })
+        .error(function (jqXHR, textStatus, errorThrown) {
+
+        });
+    }
+</script>
+<script type="text/javascript">
+    </script>
+
+<style type="text/css">
+    .panel-heading .accordion-toggle:after {
+        /* symbol for "opening" panels */
+        font-family: 'Glyphicons Halflings'; /* essential for enabling glyphicon */
+        content: "\e114"; /* adjust as needed, taken from bootstrap.css */
+        float: right; /* adjust as needed */
+        color: grey; /* adjust as needed */
+    }
+
+    .panel-heading .accordion-toggle.collapsed:after {
+        /* symbol for "collapsed" panels */
+        content: "\e080"; /* adjust as needed, taken from bootstrap.css */
+    }
+    .blink {
+        animation: blink-animation 1s steps(5, start) infinite;
+        -webkit-animation: blink-animation 1s steps(5, start) infinite;
+    }
+    @keyframes blink-animation {
+        to {
+            visibility: hidden;
+        }
+    }
+    @-webkit-keyframes blink-animation {
+        to {
+            visibility: hidden;
+        }
+    }
+</style>
+
+    <div class="main-content">
+        <div class="main-content-inner">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>
+                        Welcome &nbsp;Suraya Akter&nbsp;&nbsp;</h1>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="invisible">
+                            <div id="sidebar2" class="sidebar responsive">
+                                <ul class="nav nav-list">
+                                    <li><a href="#"><i class="menu-icon fa fa-cog"></i><span
+                                                    class="menu-text">Settings </span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-xs-12">
+                        <!--                                <div class="alert alert-danger">-->
+<!--                                    <h3 style="color:#444;margin:0px;">Announcements :</h3>-->
+<!--                                    <ul style="list-style:none;margin:0">-->
+<!--                                        --><!--                                    </ul>-->
+<!--                                </div>-->
+<!--                            -->                        <div id="user-profile-1" class="user-profile row">
+                            <div class="col-xs-12 col-sm-4 center">
+                                <div>
+                                                                        <span class="profile-picture"><img id="avatar" class="editable img-responsive"
+                                                                       alt="Avatar" src="https://rds3.northsouth.edu/assets/images/avatars/profile-pic-female.jpg"
+                                                                       width="160"/></span>
+                                    <div class="space-4"></div>
+                                    <div class="width-80 label label-info label-xlg arrowed-in arrowed-in-right">
+                                        <div class="inline position-relative">
+                                            <a href="#" class="user-title-label">
+                                                <span class="white">&nbsp;Suraya Akter&nbsp;&nbsp;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-6"></div>
+                                <div class="profile-contact-info">
+                                    <div class="profile-contact-links align-left">
+                                        <a href="#" class="btn btn-link">
+                                            <i class="ace-icon fa fa-cog bigger-120 green"></i>
+                                            2021429642                                        </a>
+
+                                        <a href="#" class="btn btn-link">
+                                            <i class="ace-icon fa fa-envelope bigger-120 pink"></i>
+                                            suraya.akter@northsouth.edu                                        </a>
+                                        <a href="#" class="btn btn-link">
+                                            <i class="ace-icon fa fa-globe bigger-125 blue"></i>
+                                            Degree: BS in CSE                                        </a>
+                                        <a href="#" class="btn btn-link">
+                                            <i class="ace-icon fa fa-book bigger-125 green"></i>
+                                            Curriculum Name: BS in CSE - 130 Credit Curriculum                                        </a>
+                                    </div>
+
+                                    <div class="space-6"></div>
+                                    <!-- <div class="profile-social-links align-center">
+                                        <a href="https://www.facebook.com/NorthSouthUniversity/" class="tooltip-info"
+                                           title="" data-original-title="Visit my Facebook">
+                                            <i class="middle ace-icon fa fa-facebook-square fa-2x blue"></i>
+                                        </a>
+                                        <a href="https://www.instagram.com/NorthSouthUniversity" class="tooltip-info"
+                                           title="" data-original-title="Visit my Twitter">
+                                            <i class="middle ace-icon fa fa-instagram fa-2x light-blue"></i>
+                                        </a>
+                                        <a href="https://www.youtube.com/channel/UCV60786zyLFFNAWYrFA3V9g"
+                                           class="tooltip-error" title="" data-original-title="Visit my Pinterest">
+                                            <i class="middle ace-icon fa fa-youtube fa-2x red"></i>
+                                        </a>
+                                    </div> -->
+
+                                </div>
+                                <!-- <div class="hr hr12 dotted"></div> -->
+                                                                <div class="well">
+                                    <a href="https://rds3.northsouth.edu/assets/document/Students-conduct-during-examinations.pdf"
+                                       target="_blank"
+                                       style="font-size:15px;color:#009ceb;text-decoration:underline">
+                                        <i class="fa fa-file"></i> Student's code of conduct during examinations</a>
+                                </div>
+
+
+                                <div class="panel panel-default">
+                                    <div class="panel-heading" role="tab" id="headingOne">
+                                        <h4 class="panel-title">
+                                            <a role="button" class="accordion-toggle" data-toggle="collapse"
+                                               data-parent="#accordion" href="#collapseOne" aria-expanded="true"
+                                               aria-controls="collapseOne">
+                                                <b style="font-size: 20px;">Activity Status</b>
+                                            </a>
+                                        </h4>
+                                    </div>
+                                    <div id="collapseOne" class="panel-collapse collapse" role="tabpanel"
+                                         aria-labelledby="headingOne">
+                                        <div class="panel-body">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                <tr>
+                                                    <th>Activity</th>
+                                                    <th>Semester</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody style="background-color:#80808014;">
+                                                    <tr>
+                                                        <td rowspan="2">Faculty Evaluation</td>
+                                                        <td>
+                                                            Summer 2025</td>
+                                                        <td>
+                                                            N/A                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            Spring 2025</td>
+                                                        <td>
+                                                            Done                                                        </td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td rowspan="2">Preadvising</td>
+                                                        <td>
+                                                            Fall 2025</td>
+                                                        <td>
+                                                            Not Done                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            Summer 2025</td>
+                                                        <td>
+                                                            Done                                                        </td>
+                                                    </tr>
+
+
+                                                                                                    </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-8">
+                                <div class="profile-user-info profile-user-info-striped">
+                                    <div class="profile-info-row">
+                                        <div class="profile-info-name"> Faculty Advisor:</div>
+                                        <div class="profile-info-value">
+                                            <span class="editable" id="username">
+												ABO                                                (Room: <b>  </b>)
+											</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="profile-info-row">
+                                        <div class="profile-info-name"> Faculty Name:</div>
+                                        <div class="profile-info-value">
+                                            <span class="editable" id="signup">
+											M Abu Obaidah											</span>
+                                        </div>
+                                    </div>
+                                    <div class="profile-info-row">
+                                        <div class="profile-info-name"> Email:</div>
+                                        <div class="profile-info-value">
+                                            <span class="editable"
+                                                  id="signup">abu.obaidah@northsouth.edu</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br><br>
+                                                                    <div class="col-xs-12 col-sm-12">
+                                        <div class="profile-user-info-striped profile-users">
+                                            <div class="profile-info-row">
+                                                <div class="profile-info-name"> Pending Academic Document: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</div>
+                                                <div class="profile-info-value">
+                                            <span class="blink" style="color: red">
+												Required Documents are not 'Submitted' yet. Please contact the Registrar's office.
+											</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                 
+                                <!-- <div class="clearfix" style="margin-top:15px;margin-bottom:10px">
+                                     <a href="https://rds1.northsouth.edu/index.php/common/showofferedcourses" class="" style="background-color: #01BDFC;color: #000;padding: 10px;font-size:14px;width: 100%;margin-left:13px;display:block;max-width:498px;box-shadow:0px 2px 2px #000;text-align: center;">
+                                         <i class="fa fa-book"></i>  Check Out Updated Offered Courses List
+                                     </a>
+                                 </div>-->
+                                <div class="space-10"></div>
+                                <div class="facebook-likebox">
+                                    <div id="fb-root"></div>
+                                    <script>(function (d, s, id) {
+                                            var js, fjs = d.getElementsByTagName(s)[0];
+                                            if (d.getElementById(id)) return;
+                                            js = d.createElement(s);
+                                            js.id = id;
+                                            js.src = "//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.8";
+                                            fjs.parentNode.insertBefore(js, fjs);
+                                        }(document, 'script', 'facebook-jssdk'));</script>
+                                    <div class="profile-user-info">
+                                        <div class="profile-info-row">
+                                            <div class="fb-page" data-href="https://www.facebook.com/nsuitdept"
+                                                 data-tabs="timeline" data-width="790px" data-height="300px"
+                                                 data-small-header="true" data-adapt-container-width="false"
+                                                 data-hide-cover="false" data-show-facepile="true">
+                                                <blockquote cite="https://www.facebook.com/nsuitdept"
+                                                            class="fb-xfbml-parse-ignore"><a
+                                                            href="https://www.facebook.com/nsuitdept">North South
+                                                        University Information Technology Department - Helpline</a>
+                                                </blockquote>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-content">
+            <span class="bigger-120 blue bolder mleft" style="font-weight: bold !important;">Developed & Maintained By Office of IT, NSU.</span>
+        </div>
+    </div>
+</div>
+<a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse"><i
+            class="ace-icon fa fa-angle-double-up icon-only bigger-110"></i></a>
+</body>
+<style type="text/css">
+    @media (min-width: 1200px){
+        .container {
+            width: 100%!important;
+        }
+    }
+
+    .notification-class {
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: -4px;
+        right: 22px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    .notification-subclass {
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 4px;
+        right: 0px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+   .notification-class-classCancel{
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: -4px;
+        right: 22px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+     .notification-subclass-classCancel{
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 4px;
+        right: 0px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    .notification-class-grade_submission{
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: -4px;
+        right: 22px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    .notification-subclass-grade_submission{
+        background: red;
+        color: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 4px;
+        right: 0px;
+        padding-left: 6px;
+        padding-right: 6px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+
+    .blink {
+        animation: blinker 1s linear infinite;
+    }
+
+    @keyframes blinker {
+        from { opacity: 1.0; }
+        50% { opacity: 0.5; }
+        to { opacity: 1.0; }
+    }
+</style>
+
+<script type="text/javascript">
+    var bpm_pending = 0;
+    
+    if(bpm_pending == 0){
+        $(".notification-class").hide();
+        $(".notification-subclass").hide();
+    }
+    else{
+        $(".notification-class").show();
+        $(".notification-subclass").show();
+        $(".notification-class").text(bpm_pending)
+        $(".notification-subclass").text(bpm_pending)
+    }
+
+    var class_cancel = "0";
+
+    if(class_cancel == 0){
+        $(".notification-class-classCancel").hide();
+        $(".notification-subclass-classCancel").hide();
+    }
+    else{
+        $(".notification-class-classCancel").show();
+        $(".notification-subclass-classCancel").show();
+        $(".notification-class-classCancel").text(class_cancel)
+        $(".notification-subclass-classCancel").text(class_cancel)
+    }
+
+    var grade_submission = "0";
+
+    if(grade_submission == 0){
+        $(".notification-class-grade_submission").hide();
+        $(".notification-subclass-grade_submission").hide();
+    }
+    else{
+        $(".notification-class-grade_submission").show();
+        $(".notification-subclass-grade_submission").show();
+        $(".notification-class-grade_submission").text(grade_submission)
+        $(".notification-subclass-grade_submission").text(grade_submission)
+    }
+
+
+
+        function showhidesidebar(){
+            }
+</script>
+
+</html>
+
+
+<script>
+    function checkPayment(element){
+        $(element).prop("disabled",true);
+        $.ajax({
+            url: 'landing/checkPayment',
+            type: 'POST',
+            data: {csrf_token: $('meta[name="csrf-token"]').attr('content')},
+            dataType: "json",
+            success: function (data) {
+                $(element).hide();
+                $(element).parent().text(data.payment_cleared);
+            },
+            error: function () {
+                alert('Something went wrong');
+            }
+        });
+    }
+
+</script>
